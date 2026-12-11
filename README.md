@@ -2,8 +2,6 @@
 
 一个纯前端的年会抽奖大屏：不需要后端、不需要登录、不需要装软件，导入名单就能抽奖。所有数据保存在本机浏览器里，不上传任何服务器。
 
-在线地址：https://martinxu231.github.io/ruikang-annual-lottery/
-
 ## 本地使用
 
 把 `index.html`、`styles.css`、`app.js` 三个文件放在同一个文件夹里，双击 `index.html` 即可（离线也能跑）。
@@ -41,12 +39,12 @@
 
 ## 部署到 GitHub Pages
 
-仓库已带 `.github/workflows/pages.yml`，推到 `main` 后会自动构建并发布，不需要手动配置。
-
-首次如果 Actions 没自动跑，到 **Actions** 标签页点一下启用即可；也可以手动开启：
+仓库已带 `.github/workflows/pages.yml`，但 Pages 需要在仓库里手动打开一次（GitHub 不允许自动开通）：
 
 1. 仓库 **Settings → Pages**
-2. Source 选 **Deploy from a branch**
-3. Branch 选 **main**，目录选 **/(root)**，Save
+2. **Build and deployment → Source** 选 **GitHub Actions**
+3. 之后每次推送到 `main` 都会自动发布；首次可到 **Actions → Deploy to GitHub Pages → Re-run jobs** 手动跑一次
 
-一分钟后访问：`https://<你的用户名>.github.io/ruikang-annual-lottery/`
+上线后地址：`https://<你的用户名>.github.io/ruikang-annual-lottery/`
+
+（如果更喜欢分支发布，也可以把 Source 改成 **Deploy from a branch**，Branch 选 `main` / `/(root)`，这不影响本地使用。）
