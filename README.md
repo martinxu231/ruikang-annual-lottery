@@ -41,7 +41,12 @@
 
 ## 部署到 GitHub Pages
 
+仓库已带 `.github/workflows/pages.yml`，推到 `main` 后会自动构建并发布，不需要手动配置。
+
+首次如果 Actions 没自动跑，到 **Actions** 标签页点一下启用即可；也可以手动开启：
+
 1. 仓库 **Settings → Pages**
 2. Source 选 **Deploy from a branch**
 3. Branch 选 **main**，目录选 **/(root)**，Save
-4. 等 1 分钟左右，访问 `https://<你的用户名>.github.io/ruikang-annual-lottery/`
+
+一分钟后访问：`https://<你的用户名>.github.io/ruikang-annual-lottery/`
