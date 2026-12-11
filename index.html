@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b0407">
+<title>大连睿康心血管病医院 · 年会抽奖</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">睿</div>
+    <div class="titles">
+      <span class="t1">大连睿康心血管病医院</span>
+      <span class="t2">年会抽奖</span>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a href="#draw" data-view="draw">抽奖大屏</a>
+    <a href="#winners" data-view="winners">中奖名单</a>
+    <a href="#setup" data-view="setup">名单与奖项</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== 视图：抽奖大屏 ===== -->
+  <section id="view-draw" class="view active">
+    <div class="draw-wrap">
+      <div class="prize-bar" id="prizeBar"></div>
+      <div class="stage">
+        <svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 104 H180 l14 -6 l8 12 l10 -74 l12 112 l10 -44 l16 0 H430 l14 -6 l8 12 l10 -74 l12 112 l10 -44 l16 0 H860 l14 -6 l8 12 l10 -74 l12 112 l10 -44 l16 0 H1200"/>
+        </svg>
+        <div class="stage-head" id="stageHead">准备开始</div>
+        <div class="slots cols-1" id="slots"></div>
+        <div class="recent" id="recent"></div>
+      </div>
+      <div class="controls">
+        <button class="btn-main" id="btnRoll">开 始 抽 奖</button>
+        <div class="draw-side" id="drawStat"></div>
+        <div class="hint">空格 开始 / 停止 · F 全屏 · 点舞台也可抽奖</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：中奖名单 ===== -->
+  <section id="view-winners" class="view">
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="page-title">中奖名单</div>
+          <div class="page-sub">每抽出一位即刻存档，刷新、关机都不会丢</div>
+        </div>
+        <div class="row">
+          <select class="in" id="winnerFilter" style="width:150px"></select>
+          <button class="btn gold" data-act="exportWinners">导出 CSV</button>
+          <button class="btn danger" data-act="clearWinners">清空中奖记录</button>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div id="winnerTable"></div>
+      </div>
+      <div class="stat-line" id="winnerStats"></div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：名单与奖项 ===== -->
+  <section id="view-setup" class="view">
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="page-title">名单与奖项</div>
+          <div class="page-sub">导入参会人员 → 设置奖项名额 → 回到抽奖大屏</div>
+        </div>
+        <button class="btn gold" data-act="gotoDraw">去抽奖</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>参会名单 <span class="tip">支持 Excel(.xlsx/.xls)、CSV、TXT，或直接粘贴</span></div>
+
+        <div class="grid2" style="margin-bottom:14px">
+          <div class="field">
+            <span>粘贴名单（每行一位：姓名,科室,工号）</span>
+            <textarea class="in" id="pasteBox" placeholder="王建国,心内科,0101&#10;李慧敏,心内科,0102&#10;张伟 心内科 0103"></textarea>
+          </div>
+          <div class="field">
+            <span>或上传文件（Excel 第一行为表头也可以）</span>
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.txt" style="display:none">
+            <div class="row" style="margin-top:2px">
+              <button class="btn" data-act="pickFile">选择文件</button>
+              <button class="btn" data-act="downloadTemplate">下载模板</button>
+            </div>
+            <div style="margin-top:14px" class="row">
+              <label class="check"><input type="radio" name="importMode" value="replace" checked>覆盖现有名单</label>
+              <label class="check"><input type="radio" name="importMode" value="append">追加到现有名单</label>
+            </div>
+            <div class="row" style="margin-top:14px">
+              <input class="in" id="addName" placeholder="姓名" style="width:110px">
+              <input class="in" id="addDept" placeholder="科室" style="width:120px">
+              <input class="in" id="addNo" placeholder="工号" style="width:100px">
+              <button class="btn" data-act="addOne">添加一条</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-bottom:14px">
+          <button class="btn gold" data-act="importPaste">导入粘贴内容</button>
+          <button class="btn" data-act="fillSample">载入示例名单</button>
+          <button class="btn danger" data-act="clearRoster">清空名单</button>
+        </div>
+
+        <div class="stat-line" id="rosterStats"></div>
+        <div class="table-wrap" style="margin-top:14px">
+          <div id="rosterTable"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>奖项设置 <span class="tip">名额 = 该奖项总人数；每轮抽取 = 一次抽几个人</span></div>
+        <div class="prow phead">
+          <span>奖项名称</span><span>名额</span><span>每轮抽取</span><span>进度</span><span></span>
+        </div>
+        <div id="prizeRows"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" data-act="addPrize">+ 添加奖项</button>
+          <button class="btn ghost" data-act="resetPrizes">恢复默认奖项</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>抽奖规则</div>
+        <div class="grid2">
+          <div class="field">
+            <span>抽奖范围（科室）</span>
+            <select class="in" id="deptFilter"></select>
+          </div>
+          <div class="field">
+            <span>滚动速度（数值越小越快）</span>
+            <input class="in" type="number" id="speedInput" min="20" max="400" step="4">
+          </div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <label class="check"><input type="checkbox" id="chkRepeat">允许同一人重复中奖（默认自动去重）</label>
+          <label class="check"><input type="checkbox" id="chkSound">开启音效</label>
+        </div>
+        <div class="stat-line">
+          <span>提示：切换科室范围后，已中奖人员仍会按去重规则排除。</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>数据</div>
+        <div class="row">
+          <button class="btn" data-act="exportRoster">导出名单 CSV</button>
+          <button class="btn danger" data-act="resetAll">恢复出厂设置</button>
+        </div>
+        <div class="stat-line"><span>数据只保存在本机浏览器里，不上传任何服务器；换电脑请先用「导出名单 / 中奖名单」备份。</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<script src="https://fastly.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" onerror="window.__xlsxFailed=true"></script>
+<script src="app.js"></script>
+</body>
+</html>
